@@ -10,26 +10,26 @@
 <style>
 body{font-family:Pretendard,-apple-system,sans-serif;background:#EAECEF;-webkit-tap-highlight-color:transparent}
 .c{background:#fff;border-radius:1rem;box-shadow:0 2px 12px rgba(0,0,0,.04);border:1px solid #f3f4f6}
-.i{width:100%;padding:.7rem .9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:.75rem;font-size:14px}
-.b{width:100%;padding:.85rem;border-radius:.75rem;background:#2E7D67;color:#fff;font-weight:800;font-size:14px}
-.g{padding:.7rem;border-radius:.75rem;background:#F3F4F6;color:#374151;font-weight:700;font-size:13px}
+.i{width:100%;padding:1rem 1.1rem;background:#F9FAFB;border:2px solid #E5E7EB;border-radius:1rem;font-size:20px}
+.b{width:100%;padding:1.3rem;border-radius:1rem;background:#2E7D67;color:#fff;font-weight:800;font-size:24px}
+.g{padding:1.1rem .5rem;border-radius:1rem;background:#F3F4F6;color:#374151;font-weight:700;font-size:19px}
 </style>
 </head>
 <body class="text-[#191F28]">
 <div class="max-w-md mx-auto min-h-screen bg-[#F6F7F5] pb-10 shadow-xl">
 
-<header class="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 h-14 flex items-center justify-between">
-  <h1 class="text-[17px] font-extrabold">수도 검침</h1>
+<header class="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 h-16 flex items-center justify-between">
+  <h1 class="text-2xl font-extrabold">수도 검침</h1>
   <div class="flex items-center gap-2">
-    <span id="who" class="text-xs text-gray-500"></span>
-    <button id="out" class="hidden px-3 py-1.5 rounded-full bg-gray-100 text-xs font-bold">로그아웃</button>
+    <span id="who" class="text-base font-bold text-gray-600"></span>
+    <button id="out" class="hidden px-4 py-2 rounded-full bg-gray-100 text-base font-bold">로그아웃</button>
   </div>
 </header>
 
 <!-- 로그인 -->
 <main id="login" class="hidden p-4">
   <div class="c p-5 space-y-3">
-    <h2 class="font-extrabold">검침 로그인</h2>
+    <h2 class="text-2xl font-extrabold">검침 로그인</h2>
     <input id="lid" class="i" placeholder="아이디 (관리자는 이메일)" autocapitalize="none">
     <input id="lpw" type="password" class="i" placeholder="비밀번호">
     <button id="loginBtn" class="b">로그인</button>
@@ -37,31 +37,33 @@ body{font-family:Pretendard,-apple-system,sans-serif;background:#EAECEF;-webkit-
 </main>
 
 <main id="app" class="hidden">
-  <nav class="grid grid-cols-3 bg-white border-b border-gray-100 text-xs">
-    <button data-t="in" class="py-3 font-bold">검침 입력</button>
-    <button data-t="view" class="adm hidden py-3 font-bold">현황 확인</button>
-    <button data-t="staff" class="adm hidden py-3 font-bold">담당자·설정</button>
+  <nav class="grid grid-cols-3 bg-white border-b border-gray-100 text-lg">
+    <button data-t="in" class="py-4 font-bold">검침 입력</button>
+    <button data-t="view" class="adm hidden py-4 font-bold">현황 확인</button>
+    <button data-t="staff" class="adm hidden py-4 font-bold">담당자·설정</button>
   </nav>
 
   <!-- 입력 -->
   <section id="t-in" class="p-4 space-y-3">
-    <div class="c p-3 grid grid-cols-3 gap-2">
-      <select id="dong" class="i"></select>
-      <select id="tong" class="i">
+    <div class="c p-3 grid grid-cols-2 gap-2">
+      <select id="dong" class="i font-bold"></select>
+      <select id="tong" class="i font-bold">
         <option value="1">1·2라인</option><option value="3">3·4라인</option><option value="5">5·6라인</option>
       </select>
-      <input id="ym" type="month" class="i">
+      <input id="ym" type="month" class="i col-span-2 font-bold">
     </div>
     <div class="c p-5 space-y-3 text-center">
-      <select id="hoSel" class="i text-center text-lg font-extrabold"></select>
-      <p id="prevInfo" class="text-xs text-gray-500 leading-relaxed"></p>
-      <input id="val" type="number" inputmode="decimal" step="any" class="i text-center text-2xl font-black" placeholder="이번 지침">
+      <div class="py-2"><p id="bigDong" class="text-4xl font-extrabold text-gray-500"></p>
+        <p id="bigHo" class="text-8xl font-black text-[#2E7D67] leading-none mt-2"></p></div>
+      <p id="prevInfo" class="text-xl text-gray-700 leading-relaxed"></p>
+      <input id="val" type="number" inputmode="decimal" step="any" class="i text-center font-black" style="font-size:52px;padding:1.2rem .5rem" placeholder="이번 지침">
       <button id="saveBtn" class="b">저장하고 다음 세대</button>
       <div class="grid grid-cols-2 gap-2">
         <button id="prevBtn" class="g">이전 세대</button>
         <button id="skipBtn" class="g">건너뛰기</button>
       </div>
-      <p id="prog" class="text-xs text-gray-400"></p>
+      <select id="hoSel" class="i text-center font-bold"></select>
+      <p id="prog" class="text-lg text-gray-500"></p>
     </div>
   </section>
 
@@ -74,26 +76,26 @@ body{font-family:Pretendard,-apple-system,sans-serif;background:#EAECEF;-webkit-
       <button id="vExcel" class="g">엑셀 다운로드 (전체 동)</button>
     </div>
     <div class="c p-3 overflow-x-auto"><div id="grid"></div>
-      <p class="text-[10px] text-gray-400 mt-2">칸을 누르면 값을 수정·입력할 수 있습니다. 작은 숫자는 전월 대비 사용량입니다.</p></div>
+      <p class="text-sm text-gray-500 mt-2">칸을 누르면 값을 수정·입력할 수 있습니다. 작은 숫자는 전월 대비 사용량입니다.</p></div>
     <div class="c p-4">
-      <p class="text-xs font-extrabold mb-1">미입력 세대 <span id="missN" class="text-rose-600"></span></p>
-      <p id="miss" class="text-xs text-gray-600 leading-relaxed"></p>
+      <p class="text-lg font-extrabold mb-1">미입력 세대 <span id="missN" class="text-rose-600"></span></p>
+      <p id="miss" class="text-lg text-gray-700 leading-relaxed"></p>
     </div>
   </section>
 
   <!-- 담당자·설정 -->
   <section id="t-staff" class="hidden p-4 space-y-3">
     <div class="c p-4 space-y-2">
-      <h3 class="text-sm font-extrabold">검침 담당자 등록</h3>
+      <h3 class="text-xl font-extrabold">검침 담당자 등록</h3>
       <input id="sn" class="i" placeholder="이름">
       <input id="si" class="i" placeholder="아이디 (영문·숫자 3자 이상)" autocapitalize="none">
       <input id="sp" class="i" placeholder="비밀번호 (6자 이상)">
       <button id="sAdd" class="b">담당자 등록</button>
     </div>
-    <div class="c p-4"><h3 class="text-sm font-extrabold mb-1">담당자 목록</h3><div id="staffList" class="divide-y divide-gray-100"></div></div>
+    <div class="c p-4"><h3 class="text-xl font-extrabold mb-1">담당자 목록</h3><div id="staffList" class="divide-y divide-gray-100"></div></div>
     <div class="c p-4 space-y-2">
-      <h3 class="text-sm font-extrabold">경고 기준</h3>
-      <p class="text-xs text-gray-500">전월 사용량과 이번 사용량 차이가 이 비율 이상이면 저장 전에 경고합니다.</p>
+      <h3 class="text-xl font-extrabold">경고 기준</h3>
+      <p class="text-base text-gray-600">전월 사용량과 이번 사용량 차이가 이 비율 이상이면 저장 전에 경고합니다.</p>
       <div class="flex gap-2"><input id="thr" type="number" class="i" value="50"><button id="thrSave" class="g shrink-0">저장 (%)</button></div>
     </div>
   </section>
@@ -180,9 +182,10 @@ async function start(){
 
 function draw(){
   const ho=S.list[S.i],c=S.d.cur[ho],p=S.d.p1[ho],pp=S.d.p2[ho];
+  $('bigDong').textContent=S.dong+'동';$('bigHo').textContent=ho+'호';
   $('hoSel').innerHTML=S.list.map((h,j)=>`<option value="${j}" ${j===S.i?'selected':''}>${S.dong}동 ${h}호 ${S.d.cur[h]?'✓':''}</option>`).join('');
   $('prevInfo').innerHTML=(p?`전월 지침 <b>${p.value}</b>`+(pp?` · 전월 사용량 <b>${fix(p.value-pp.value)}</b>`:''):'전월 기록 없음')
-    +(c?`<br><span class="text-emerald-700 font-bold">입력됨 (${c.staff})</span>`:'');
+    +(c?`<br><span class="text-emerald-700 font-extrabold text-2xl">✓ 입력됨 (${c.staff})</span>`:'');
   $('val').value=c?c.value:'';
   $('prog').textContent=`${S.list.filter(h=>S.d.cur[h]).length} / ${S.list.length}세대 입력 완료`;
   $('val').focus();
@@ -221,13 +224,13 @@ $('vRefresh').onclick=loadView;$('vDong').onchange=loadView;$('vYm').onchange=lo
 async function loadView(){
   const dong=$('vDong').value,ym=$('vYm').value;if(!ym)return;
   const d=await load(dong,ym),miss=[];
-  let h='<table class="w-full text-center text-[11px] border-collapse"><tr><th></th>'+[1,2,3,4,5,6].map(l=>`<th class="py-1 text-gray-500">${l}라인</th>`).join('')+'</tr>';
+  let h='<table class="w-full text-center text-base border-collapse"><tr><th></th>'+[1,2,3,4,5,6].map(l=>`<th class="py-2 text-gray-500">${l}라인</th>`).join('')+'</tr>';
   for(let f=18;f>=1;f--){
     h+=`<tr><th class="pr-1 text-gray-500">${f}층</th>`;
     for(let l=1;l<=6;l++){
       const ho=f*100+l,c=d.cur[ho],p=d.p1[ho];
       if(!c)miss.push(ho);
-      h+=`<td class="p-0.5"><button data-ho="${ho}" class="cell w-full py-1 rounded ${c?'bg-emerald-50 text-emerald-800 font-bold':'bg-rose-100 text-rose-600'}">${c?c.value:'-'}${c&&p?`<div class="text-[9px] opacity-60 font-normal">+${fix(c.value-p.value)}</div>`:''}</button></td>`;
+      h+=`<td class="p-0.5"><button data-ho="${ho}" class="cell w-full py-3 rounded-lg ${c?'bg-emerald-50 text-emerald-800 font-bold':'bg-rose-100 text-rose-600'}">${c?c.value:'-'}${c&&p?`<div class="text-xs opacity-70 font-normal">+${fix(c.value-p.value)}</div>`:''}</button></td>`;
     }
     h+='</tr>';
   }
@@ -275,8 +278,8 @@ $('sAdd').onclick=async()=>{
 function renderStaff(s){
   $('staffList').innerHTML=s.docs.map(x=>{
     const d=x.data(),on=d.active!==false;
-    return `<div class="flex items-center justify-between py-2 text-sm"><span><b>${d.name}</b> <span class="text-gray-400 text-xs">${d.id}</span></span>
-    <button data-u="${x.id}" data-a="${on}" class="tg px-3 py-1 rounded-lg text-xs font-bold ${on?'bg-emerald-50 text-emerald-700':'bg-gray-200 text-gray-500'}">${on?'사용중':'중지됨'}</button></div>`;
+    return `<div class="flex items-center justify-between py-3 text-lg"><span><b>${d.name}</b> <span class="text-gray-400 text-xs">${d.id}</span></span>
+    <button data-u="${x.id}" data-a="${on}" class="tg px-4 py-2 rounded-xl text-base font-bold ${on?'bg-emerald-50 text-emerald-700':'bg-gray-200 text-gray-500'}">${on?'사용중':'중지됨'}</button></div>`;
   }).join('')||'<p class="text-xs text-gray-400 py-2">등록된 담당자가 없습니다.</p>';
   document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>updateDoc(doc(db,'meterStaff',b.dataset.u),{active:b.dataset.a!=='true'}));
 }
