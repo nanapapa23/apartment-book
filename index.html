@@ -770,7 +770,7 @@
     }
 
     if (!useLocalFallback && auth) {
-      onAuthStateChanged(auth, (user) => applyAdminUI(!!user));
+      onAuthStateChanged(auth, (user) => applyAdminUI(!!user && !user.email.endsWith('@meter.local')));
     }
 
     window.openAdminModal = () => {
